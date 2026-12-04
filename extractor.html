@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Extractor — Regent_clean</title>
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="/manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: rgba(20, 27, 45, 0.82);
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.14), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(129, 140, 248, 0.14), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      padding: 20px 16px 36px;
+    }
+
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+
+    .back-link {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .badge {
+      font-size: 0.78rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 0.93rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    input[type="url"],
+    input[type="file"] {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: rgba(9, 13, 24, 0.85);
+      color: var(--text);
+      font-size: 0.92rem;
+      margin-bottom: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      border-radius: 10px;
+      border: none;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.92rem;
+      cursor: pointer;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07101d;
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .pill {
+      display: inline-block;
+      margin-bottom: 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    video,
+    audio {
+      width: 100%;
+      margin-top: 12px;
+      border-radius: 10px;
+      background: #060911;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="back-link" href="/index.html">← Back to Home</a>
+      <span class="badge">REGENT_TECH</span>
+    </div>
+
+    <h1>Video &amp; Audio Extractor</h1>
+    <p class="lead">
+      Paste a TikTok, YouTube, Snapchat, or other video link to fetch media, or load a local video file to extract its audio track.
+    </p>
+
+    <section class="card">
+      <div class="pill" id="detectedPlatform">Platform: Waiting for link</div>
+      <label for="videoUrl">1. Fetch by Video Link (TikTok, YouTube, Snapchat &amp; More)</label>
+      <input id="videoUrl" type="url" placeholder="https://www.tiktok.com/... or YouTube / Snapchat link" />
+      <button class="btn" id="fetchLinkBtn" type="button">Fetch Video</button>
+      <div class="status" id="linkStatus">Paste a link and tap Fetch Video.</div>
+      <video id="fetchedVideo" controls playsinline style="display:none;"></video>
+      <div id="linkDownloadWrap" style="margin-top:12px;"></div>
+    </section>
+
+    <section class="card">
+      <label for="localVideo">2. Local Video File (Browser Audio Capture)</label>
+      <input id="localVideo" type="file" accept="video/*" />
+      <button class="btn" id="extractLocalBtn" type="button">Extract Audio Track</button>
+      <div class="status" id="localStatus">Select a video file from your device to extract audio.</div>
+      <video id="previewVideo" controls playsinline style="display:none;"></video>
+      <audio id="outputAudio" controls style="display:none;"></audio>
+      <div id="downloadWrap" style="margin-top:12px;"></div>
+    </section>
+
+    <footer>
+      Regent_clean • Built by <strong>REGENT_TECH</strong>
+    </footer>
+  </div>
+
+  <script>
+    const FETCH_API_ENDPOINT = "https://regent-pulse.onrender.com/api/extract";
+
+    const videoUrlInput = document.getElementById("videoUrl");
+    const detectedPlatform = document.getElementById("detectedPlatform");
+    const fetchLinkBtn = document.getElementById("fetchLinkBtn");
+    const linkStatus = document.getElementById("linkStatus");
+    const fetchedVideo = document.getElementById("fetchedVideo");
+    const linkDownloadWrap = document.getElementById("linkDownloadWrap");
+
+    const localInput = document.getElementById("localVideo");
+    const extractLocalBtn = document.getElementById("extractLocalBtn");
+    const localStatus = document.getElementById("localStatus");
+    const previewVideo = document.getElementById("previewVideo");
+    const outputAudio = document.getElementById("outputAudio");
+    const downloadWrap = document.getElementById("downloadWrap");
+
+    let currentObjectUrl = null;
+
+    function detectPlatform(rawUrl) {
+      try {
+        const host = new URL(rawUrl).hostname.toLowerCase();
+        if (host.includes("tiktok.com")) return "TikTok";
+        if (host.includes("youtube.com") || host.includes("youtu.be")) return "YouTube";
+        if (host.includes("snapchat.com") || host.includes("snap.com")) return "Snapchat";
+        if (host.includes("instagram.com")) return "Instagram";
+        if (host.includes("twitter.com") || host.includes("x.com")) return "X / Twitter";
+        if (host.includes("reddit.com") || host.includes("redd.it")) return "Reddit";
+        if (host.includes("facebook.com") || host.includes("fb.watch")) return "Facebook";
+        return host || "Other Video Link";
+      } catch {
+        return "Waiting for valid link";
+      }
+    }
+
+    videoUrlInput.addEventListener("input", () => {
+      const val = videoUrlInput.value.trim();
+      detectedPlatform.textContent = val ? `Platform: ${detectPlatform(val)}` : "Platform: Waiting for link";
+    });
+
+    fetchLinkBtn.addEventListener("click", async () => {
+      const targetUrl = videoUrlInput.value.trim();
+      if (!targetUrl) {
+        linkStatus.textContent = "Please paste a video URL first.";
+        return;
+      }
+
+      const platform = detectPlatform(targetUrl);
+      detectedPlatform.textContent = `Platform: ${platform}`;
+      fetchedVideo.style.display = "none";
+      fetchedVideo.removeAttribute("src");
+      linkDownloadWrap.innerHTML = "";
+
+      try {
+        fetchLinkBtn.disabled = true;
+        linkStatus.textContent = `Fetching ${platform} video via regent-pulse...`;
+
+        const res = await fetch(FETCH_API_ENDPOINT, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: targetUrl, platform })
+        });
+
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          throw new Error(data.error || data.message || `Request failed (${res.status})`);
+        }
+
+        const mediaUrl = data.videoUrl || data.url || data.downloadUrl || "";
+        if (!mediaUrl) {
+          throw new Error("Backend responded, but no video URL was returned.");
+        }
+
+        fetchedVideo.src = mediaUrl;
+        fetchedVideo.style.display = "block";
+
+        const dl = document.createElement("a");
+        dl.href = mediaUrl;
+        dl.download = "";
+        dl.target = "_blank";
+        dl.rel = "noopener noreferrer";
+        dl.className = "btn";
+        dl.textContent = "Open / Download Video";
+        linkDownloadWrap.appendChild(dl);
+
+        linkStatus.textContent = `Ready! ${platform} video fetched${data.title ? ` (${data.title})` : ""}.`;
+      } catch (err) {
+        linkStatus.textContent = `Error: ${err.message}`;
+      } finally {
+        fetchLinkBtn.disabled = false;
+      }
+    });
+
+    localInput.addEventListener("change", () => {
+      const file = localInput.files && localInput.files[0];
+      if (!file) return;
+
+      if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
+      currentObjectUrl = URL.createObjectURL(file);
+
+      previewVideo.src = currentObjectUrl;
+      previewVideo.style.display = "block";
+      outputAudio.style.display = "none";
+      downloadWrap.innerHTML = "";
+      localStatus.textContent = `Loaded "${file.name}" (${(file.size / (1024 * 1024)).toFixed(2)} MB). Ready to extract audio.`;
+    });
+
+    extractLocalBtn.addEventListener("click", async () => {
+      const file = localInput.files && localInput.files[0];
+      if (!file) {
+        localStatus.textContent = "Please choose a video file first.";
+        return;
+      }
+
+      if (typeof previewVideo.captureStream !== "function" && typeof previewVideo.mozCaptureStream !== "function") {
+        localStatus.textContent = "Stream capture is not supported in this browser. Try a desktop or Chromium-based browser.";
+        return;
+      }
+
+      try {
+        extractLocalBtn.disabled = true;
+        localStatus.textContent = "Playing video to capture audio stream...";
+        downloadWrap.innerHTML = "";
+
+        previewVideo.muted = false;
+        previewVideo.currentTime = 0;
+        await previewVideo.play();
+
+        const stream = previewVideo.captureStream ? previewVideo.captureStream() : previewVideo.mozCaptureStream();
+        const audioTracks = stream.getAudioTracks();
+
+        if (!audioTracks.length) {
+          localStatus.textContent = "No audio track found in this video file.";
+          extractLocalBtn.disabled = false;
+          return;
+        }
+
+        const audioStream = new MediaStream(audioTracks);
+        const mimeType = MediaRecorder.isTypeSupported("audio/webm;codecs=opus")
+          ? "audio/webm;codecs=opus"
+          : "";
+        const recorder = mimeType ? new MediaRecorder(audioStream, { mimeType }) : new MediaRecorder(audioStream);
+        const chunks = [];
+
+        recorder.ondataavailable = (e) => {
+          if (e.data && e.data.size > 0) chunks.push(e.data);
+        };
+
+        recorder.onstop = () => {
+          const blob = new Blob(chunks, { type: recorder.mimeType || "audio/webm" });
+          const audioUrl = URL.createObjectURL(blob);
+
+          outputAudio.src = audioUrl;
+          outputAudio.style.display = "block";
+
+          const link = document.createElement("a");
+          link.href = audioUrl;
+          link.download = `${file.name.replace(/\.[^/.]+$/, "")}_audio.webm`;
+          link.className = "btn";
+          link.textContent = "Download Extracted Audio";
+          downloadWrap.innerHTML = "";
+          downloadWrap.appendChild(link);
+
+          localStatus.textContent = "Audio extraction complete.";
+          extractLocalBtn.disabled = false;
+        };
+
+        recorder.start();
+        previewVideo.onended = () => {
+          if (recorder.state !== "inactive") recorder.stop();
+        };
+      } catch (err) {
+        localStatus.textContent = `Extraction error: ${err.message}`;
+        extractLocalBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
