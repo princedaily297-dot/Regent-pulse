@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>REGENT_TECH — Regent_clean</title>
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="/manifest.json" />
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --panel: rgba(20, 27, 45, 0.78);
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(56, 189, 248, 0.16), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(129, 140, 248, 0.16), transparent 45%),
+        var(--bg);
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 24px 18px;
+      overflow-x: hidden;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 2;
+    }
+
+    .orbit-wrap {
+      position: relative;
+      width: 96px;
+      height: 96px;
+      margin: 12px auto 22px;
+      display: grid;
+      place-items: center;
+    }
+
+    .orbit-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      border: 1.5px solid transparent;
+      border-top-color: var(--accent);
+      border-right-color: var(--accent-2);
+      animation: spin 6s linear infinite;
+    }
+
+    .orbit-core {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 24px rgba(56, 189, 248, 0.45);
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .sweep-title {
+      text-align: center;
+      font-size: clamp(1.9rem, 6vw, 2.7rem);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      background: linear-gradient(90deg, #ffffff 0%, var(--accent) 45%, var(--accent-2) 75%, #ffffff 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: sweep 5s ease-in-out infinite;
+      margin-bottom: 10px;
+    }
+
+    @keyframes sweep {
+      0%, 100% { background-position: 0% center; }
+      50% { background-position: 100% center; }
+    }
+
+    .subtitle {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.55;
+      max-width: 520px;
+      margin: 0 auto 28px;
+    }
+
+    .card {
+      background: var(--panel);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 18px;
+    }
+
+    .card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07101d;
+      border: none;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+    }
+
+    .file-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .file-list code {
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.1);
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.82rem;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      max-width: 680px;
+      width: 100%;
+      margin: 24px auto 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="orbit-wrap" aria-hidden="true">
+      <div class="orbit-ring"></div>
+      <div class="orbit-core"></div>
+    </div>
+
+    <h1 class="sweep-title">Regent_clean</h1>
+    <p class="subtitle">
+      Fetch videos from TikTok, YouTube, Snapchat, and other supported links, or extract audio tracks from local video files.
+    </p>
+
+    <section class="card">
+      <h2>Launch Extractor Workspace</h2>
+      <p>
+        Open the extractor to paste a TikTok, YouTube, or Snapchat link or load a video file from your device.
+      </p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="/extractor.html">Open Extractor</a>
+        <a class="btn btn-secondary" href="#repo-files">View App Files</a>
+      </div>
+    </section>
+
+    <section class="card" id="repo-files">
+      <h2>Connected App Files</h2>
+      <ul class="file-list">
+        <li><code>public/index.html</code> — Landing page and navigation hub.</li>
+        <li><code>public/extractor.html</code> — Link fetcher and local audio extractor.</li>
+        <li><code>public/manifest.json</code> — Installable PWA configuration.</li>
+        <li><code>public/service-worker.js</code> — Asset caching and offline fallback.</li>
+      </ul>
+    </section>
+  </div>
+
+  <footer>
+    Powered by <strong>REGENT_TECH</strong>
+  </footer>
+
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("/service-worker.js").catch((err) => {
+          console.error("Service worker registration failed:", err);
+        });
+      });
+    }
+  </script>
+</body>
+          </html>
+          
